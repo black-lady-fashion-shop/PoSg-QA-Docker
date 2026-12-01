@@ -1,0 +1,44 @@
+# PoSg Tier B QA — no .NET source; pulls pre-built app image only.
+name: posg-tierb-qa
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${QA_DATABASE:?Copy qa.env.example to qa.env and run scripts/start-qa}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${QA_DB_ADMIN_PASSWORD:?Required}
+    volumes:
+      - qa_database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  app:
+    image: ${POSG_APP_IMAGE:?Set POSG_APP_IMAGE in qa.env — see README}
+    pull_policy: always
+    ports:
+      - "127.0.0.1:${QA_HTTP_PORT:-18081}:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${QA_ASPNETCORE_ENVIRONMENT:-SupervisedPilot}
+      ASPNETCORE_URLS: http://+:8080
+      DOTNET_EnableDiagnostics: "0"
+      AllowedHosts: localhost;127.0.0.1
+      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=${QA_DATABASE};Username=posg_app;Password=${QA_DB_APP_PASSWORD}
+      PoSg_DEMO_DATABASE: ${QA_DATABASE}
+      PoSg_DOCKER_DEMO: "true"
+      PoSg__DataProtectionKeysPath: /app/keys
+      PoSg__BootstrapAdmin__Enabled: "true"
+      PoSg__BootstrapAdmin__Email: ${QA_ADMIN_EMAIL}
+      PoSg__BootstrapAdmin__Password: ${QA_ADMIN_PASSWORD}
+      Logging__LogLevel__Default: Warning
+    volumes:
+      - qa_keys:/app/keys
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  qa_database:
+  qa_keys:

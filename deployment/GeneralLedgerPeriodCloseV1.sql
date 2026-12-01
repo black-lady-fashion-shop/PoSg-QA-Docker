@@ -1,0 +1,5 @@
+BEGIN;
+
+ALTER TABLE gl_periods ADD COLUMN IF NOT EXISTS close_revision bigint NOT NULL DEFAULT 0;
+
+COMMIT;
