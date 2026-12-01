@@ -86,8 +86,15 @@ if(!(Test-Path $restored)){
     "CREATE ROLE posg_app LOGIN PASSWORD '$appPw'; GRANT CONNECT ON DATABASE $dbEsc TO posg_app; GRANT USAGE ON SCHEMA public TO posg_app; GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA public TO posg_app; GRANT USAGE,SELECT,UPDATE ON ALL SEQUENCES IN SCHEMA public TO posg_app;" | & docker @common exec -T db psql -v ON_ERROR_STOP=1 -U postgres -d $database
     (Get-FileHash $dump -Algorithm SHA256).Hash | Set-Content $restored -Encoding ASCII
 }
-Invoke-QaCompose @('pull','app')
-Invoke-QaCompose @('up','-d','app')
+try {
+    Invoke-QaCompose @('pull','app')
+} catch {
+    $img = [string]$settings['POSG_APP_IMAGE']
+    if ($img -and (docker image inspect $img 2>$null)) {
+        Write-Warning "Registry pull failed; using local image $img"
+    } else { throw }
+}
+Invoke-QaCompose @('up','-d','--pull','never','app')
 $ready=$false
 for($i=0;$i -lt 60;$i++){ try{if((Invoke-WebRequest "$qaUrl/health/ready" -UseBasicParsing -TimeoutSec 3).StatusCode -eq 200){$ready=$true;break}}catch{}; Start-Sleep 2 }
 if(!$ready){throw 'QA app did not become ready; inspect docker compose logs app.'}

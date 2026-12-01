@@ -6,3 +6,5 @@ qa.env
 !qa.env.example
 Thumbs.db
 .DS_Store
+release/*.tar
+release/*.tar.*
