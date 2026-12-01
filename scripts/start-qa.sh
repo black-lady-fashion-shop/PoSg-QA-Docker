@@ -43,8 +43,8 @@ if [[ ! -f "$FLAG" ]]; then
   sha256sum "$DUMP" | awk '{print $1}' > "$FLAG"
 fi
 
-"${COMPOSE[@]}" pull app
-"${COMPOSE[@]}" up -d app
+"${COMPOSE[@]}" pull app 2>/dev/null || true
+"${COMPOSE[@]}" up -d --pull never app
 
 QA_URL="http://127.0.0.1:${PORT}"
 for i in $(seq 1 60); do

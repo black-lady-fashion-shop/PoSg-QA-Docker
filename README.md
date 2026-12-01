@@ -14,12 +14,7 @@ Default URL: **http://localhost:18081** (SupervisedPilot). Login email/password:
 
 - Docker Engine + Compose v2 (`docker compose`)
 - `database/snapshot.dump` (see `database/README.md`)
-- Pull access to **`POSG_APP_IMAGE`** in `qa.env` (default: `ghcr.io/black-lady-fashion-shop/posg-qa:latest`)
-
-```bash
-# Once per machine (GitHub token with read:packages)
-echo $GITHUB_TOKEN | docker login ghcr.io -u black-lady-fashion-shop --password-stdin
-```
+- App image: **GHCR pull** or **[Release `posg-qa-image.tar`](https://github.com/black-lady-fashion-shop/PoSg-QA-Docker/releases/tag/qa-image-v1)** (`docs/LOAD-APP-IMAGE.md`)
 
 ## First run
 
