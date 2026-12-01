@@ -17,13 +17,12 @@ try {
 }
 finally { Pop-Location }
 
-$cred = @"
-protocol=https
-host=ghcr.io
-
-"@ | git credential fill 2>$null
-if (-not $cred) {
-    Write-Host "Log in: docker login ghcr.io -u $GitHubUser"
+# GHCR push needs write:packages — gh auth refresh -h github.com -s write:packages
+$cred = echo "protocol=https`nhost=github.com`n" | git credential fill | Out-String
+if ($cred -match 'password=(.+)') {
+    $Matches[1].Trim() | docker login ghcr.io -u $GitHubUser --password-stdin | Out-Null
+} else {
+    Write-Host "Log in: gh auth refresh -s write:packages; docker login ghcr.io -u $GitHubUser"
 }
 docker push $Image
 if ($LASTEXITCODE -ne 0) { throw 'docker push failed' }
