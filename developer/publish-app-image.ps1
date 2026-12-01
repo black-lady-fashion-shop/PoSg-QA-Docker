@@ -1,4 +1,4 @@
-﻿# Run from full PoSg SOURCE repo root (contains Dockerfile + src/). Pushes GHCR image for QA repo.
+﻿# Run from private full PoSg SOURCE tree (e.g. C:\PoSg). Publish to black-lady-fashion-shop Releases only — not Fashion010010.
 [CmdletBinding()]
 param(
     [string]$SourceRoot = 'C:\PoSg',

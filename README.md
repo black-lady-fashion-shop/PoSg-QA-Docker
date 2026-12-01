@@ -1,20 +1,22 @@
 # PoSg QA Docker (no .NET source)
 
-For **QA / UAT**: run the PoSg web app in Docker using a **pre-built container image** only.  
-No C# source, no `docker build` in this repo.
+**GitHub:** [black-lady-fashion-shop/PoSg-QA-Docker](https://github.com/black-lady-fashion-shop/PoSg-QA-Docker) only — not Fashion010010.
 
-| Platform | Command |
-|----------|---------|
-| **Windows 10+** | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-qa.ps1` |
-| **Oracle Linux 9.8+** | `chmod +x scripts/start-qa.sh && ./scripts/start-qa.sh` |
+QA installs **pre-built app + demo DB** via Docker on **Windows 10** or **Oracle Linux 9.8+**. No C# source in this repo.
 
-Default URL: **http://localhost:18081** (SupervisedPilot). Login email/password: generated in `.local-qa-state/qa.env`.
+**Full steps:** [docs/INSTALL-QA.md](docs/INSTALL-QA.md)
+
+| Platform | Start |
+|----------|--------|
+| Windows 10+ | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-qa.ps1` |
+| Oracle Linux 9.8+ | `chmod +x scripts/start-qa.sh && ./scripts/start-qa.sh` |
+
+Default URL: **http://localhost:18081**. Credentials: `.local-qa-state/qa.env` (local).
 
 ## Prerequisites
 
-- Docker Engine + Compose v2 (`docker compose`)
-- `database/snapshot.dump` (see `database/README.md`)
-- App image: **GHCR pull** or **[Release `posg-qa-image.tar`](https://github.com/black-lady-fashion-shop/PoSg-QA-Docker/releases/tag/qa-image-v1)** (`docs/LOAD-APP-IMAGE.md`)
+- Docker Engine + Compose v2
+- From [Releases](https://github.com/black-lady-fashion-shop/PoSg-QA-Docker/releases): **qa-image-v2** (`posg-qa-image.tar`) + **qa-snapshot-v1** (`snapshot.dump` → `database/`)
 
 ## First run
 

@@ -1,14 +1,14 @@
 # Demo database snapshot
 
-Place **`snapshot.dump`** here (`database/snapshot.dump`). It is **not** stored in git (large / environment-specific).
+Place **`snapshot.dump`** here as `database/snapshot.dump`. It is **not** in git.
 
-## Obtain a snapshot
+## QA (preferred)
 
-1. A .NET developer with the full **PoSg** source repo runs `DockerDemo.ps1` once, then copies:
-   - from `PoSg/.demo-docker/snapshot.dump` → this folder, **or**
-   - run `Refresh-DemoSnapshot.ps1` in the full repo and copy the output.
+Download **`snapshot.dump`** from [Release qa-snapshot-v1](https://github.com/black-lady-fashion-shop/PoSg-QA-Docker/releases) (black-lady-fashion-shop only).
 
-2. Or download from a **GitHub Release** asset on the app publish pipeline (when available).
+## Developers (private full source tree)
+
+From a machine with the full PoSg app source: run demo Docker once, then copy `.demo-docker/snapshot.dump` here, or refresh and copy. Publish a new release asset when the demo DB changes.
 
 ## Demo SQL patches (in git)
 
