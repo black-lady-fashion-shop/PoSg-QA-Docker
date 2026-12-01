@@ -1,0 +1,8 @@
+qa.env
+.local-qa-state/
+**/snapshot.dump
+**/snapshot.dump.*
+*.env
+!qa.env.example
+Thumbs.db
+.DS_Store
