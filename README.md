@@ -4,7 +4,8 @@
 
 QA installs **pre-built app + demo DB** via Docker on **Windows 10** or **Oracle Linux 9.8+**. No C# source in this repo.
 
-**Full steps:** [docs/INSTALL-QA.md](docs/INSTALL-QA.md)
+**Full steps:** [docs/INSTALL-QA.md](docs/INSTALL-QA.md)  
+**Developer roadmap (Oracle Linux 9.8):** [docs/ROADMAP-DOTNET-DEVELOPER-OL9.md](docs/ROADMAP-DOTNET-DEVELOPER-OL9.md)
 
 | Platform | Start |
 |----------|--------|
